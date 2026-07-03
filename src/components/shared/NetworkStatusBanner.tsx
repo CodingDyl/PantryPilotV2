@@ -2,7 +2,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { fonts } from '@/constants/Theme';
+import { colors, fonts } from '@/constants/Theme';
 import type { NetworkStatusBannerProps } from './NetworkStatusBanner.types';
 
 export default function NetworkStatusBanner({ isOnline }: NetworkStatusBannerProps) {
@@ -25,7 +25,7 @@ export default function NetworkStatusBanner({ isOnline }: NetworkStatusBannerPro
         left: 0,
         right: 0,
         zIndex: 999,
-        backgroundColor: '#915617',
+        backgroundColor: colors.accentDark,
         height: 40,
         alignItems: 'center',
         justifyContent: 'center',
@@ -34,7 +34,7 @@ export default function NetworkStatusBanner({ isOnline }: NetworkStatusBannerPro
       accessibilityLiveRegion="polite"
       accessibilityRole="alert"
     >
-      <Text style={{ fontFamily: fonts.medium, fontSize: 13, color: '#F1EAE2' }}>
+      <Text style={{ fontFamily: fonts.medium, fontSize: 13, color: colors.cream }}>
         No internet connection
       </Text>
     </Animated.View>

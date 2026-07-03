@@ -7,7 +7,7 @@ import type { ToastType } from '@/hooks/useToast';
 
 const BG: Record<ToastType, string> = {
   success: colors.green,
-  error: '#915617',
+  error: colors.accentDark,
   info: colors.muted,
 };
 

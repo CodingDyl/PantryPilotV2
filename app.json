@@ -33,7 +33,13 @@
       "expo-status-bar",
       "expo-font",
       "expo-splash-screen",
-      "@sentry/react-native/expo",
+      [
+        "@sentry/react-native/expo",
+        {
+          "organization": "pantry-pilot",
+          "project": "pantry-pilot"
+        }
+      ],
       "expo-localization"
     ],
     "extra": {
