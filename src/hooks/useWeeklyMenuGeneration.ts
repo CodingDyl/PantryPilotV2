@@ -64,7 +64,10 @@ export function useWeeklyMenuGeneration(): UseWeeklyMenuGenerationResult {
       } catch (err: unknown) {
         const message =
           err instanceof Error ? err.message : 'Menu generation failed. Please try again.';
-        AnalyticsService.track('generation_error');
+        // Only track generation_error for real API failures, not the preferences-missing dev path
+        if (!message.includes('preferences')) {
+          AnalyticsService.track('generation_error');
+        }
         setError(message);
       } finally {
         setIsGenerating(false);

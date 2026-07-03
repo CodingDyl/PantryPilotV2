@@ -32,10 +32,14 @@ export default function LoginScreen() {
     setErrors({});
     try {
       await AppwriteAuthService.loginUser({ email: email.trim(), password });
-      const session = await AppwriteAuthService.getCurrentSession();
-      if (session) {
-        AnalyticsService.identify(session.$id);
-        SentryService.setUser(session.$id);
+      try {
+        const session = await AppwriteAuthService.getCurrentSession();
+        if (session) {
+          AnalyticsService.identify(session.$id);
+          SentryService.setUser(session.$id);
+        }
+      } catch {
+        // Identification is best-effort — login already succeeded
       }
       AnalyticsService.track('login_success');
       router.replace('/(tabs)/');

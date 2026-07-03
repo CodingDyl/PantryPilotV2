@@ -27,11 +27,11 @@ export default function ToastNotification({ message, type, onHide }: ToastNotifi
         toValue: 80,
         duration: 220,
         useNativeDriver: true,
-      }).start();
+      }).start(({ finished }) => {
+        if (finished) onHide();
+      });
     }
-  }, [message, translateY]);
-
-  if (!message) return null;
+  }, [message, translateY, onHide]);
 
   return (
     <Animated.View
