@@ -65,8 +65,15 @@ export default function RegisterScreen() {
       AnalyticsService.track('register_success');
       router.replace('/(onboarding)/step-dietary');
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'Registration failed. Please try again.';
-      setErrors({ general: message });
+      const appwriteErr = err as { code?: number; type?: string; message?: string };
+
+      if (!appwriteErr.code) {
+        setErrors({ general: 'No connection. Check your internet and try again.' });
+      } else if (appwriteErr.code === 409 || appwriteErr.type === 'user_already_exists') {
+        setErrors({ general: 'An account with this email already exists. Try signing in.' });
+      } else {
+        setErrors({ general: 'Registration failed. Please try again.' });
+      }
     } finally {
       setIsLoading(false);
     }

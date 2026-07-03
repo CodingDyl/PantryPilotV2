@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { View, Text, ScrollView, Pressable, Alert, ActivityIndicator } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -53,6 +53,7 @@ export default function MealDetailScreen() {
   const router = useRouter();
   const meal = useWeeklyMenuStore((s) => s.meals.find((m) => m.$id === mealId));
   const [isSwapping, setIsSwapping] = useState(false);
+  const isAlertOpen = useRef(false);
 
   useEffect(() => {
     if (meal) {
@@ -61,14 +62,15 @@ export default function MealDetailScreen() {
   }, [meal]);
 
   const handleSwapPress = () => {
-    if (!meal) return;
+    if (!meal || isAlertOpen.current) return;
+    isAlertOpen.current = true;
     const dayLabel = DAY_LABEL_MAP[meal.dayOfWeek] ?? meal.dayOfWeek;
     Alert.alert(
       'Swap this dinner?',
       `We'll replace ${dayLabel}'s meal with something new. Your other dinners won't change.`,
       [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Swap It', onPress: performSwap },
+        { text: 'Cancel', style: 'cancel', onPress: () => { isAlertOpen.current = false; } },
+        { text: 'Swap It', onPress: () => { isAlertOpen.current = false; performSwap(); } },
       ],
     );
   };

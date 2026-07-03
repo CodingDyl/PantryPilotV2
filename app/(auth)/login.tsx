@@ -41,15 +41,24 @@ export default function LoginScreen() {
       router.replace('/(tabs)/');
     } catch (err: unknown) {
       const appwriteErr = err as { code?: number; type?: string; message?: string };
-      let message = 'Login failed. Please try again.';
-      if (appwriteErr.code === 401) {
-        if (appwriteErr.type === 'user_blocked' || appwriteErr.message?.toLowerCase().includes('verif')) {
-          message = 'Please verify your email address before signing in. Check your inbox.';
-        } else {
-          message = 'Incorrect email or password.';
-        }
+
+      if (!appwriteErr.code) {
+        // Network error — no HTTP code came back
+        setErrors({ general: 'No connection. Check your internet and try again.' });
+        return;
       }
-      setErrors({ general: message });
+
+      if (appwriteErr.code === 401) {
+        if (appwriteErr.type === 'user_not_found' || appwriteErr.message?.toLowerCase().includes('user')) {
+          setErrors({ general: 'No account found with this email.' });
+        } else if (appwriteErr.type === 'user_blocked' || appwriteErr.message?.toLowerCase().includes('verif')) {
+          setErrors({ general: 'Please verify your email address before signing in. Check your inbox.' });
+        } else {
+          setErrors({ general: 'Incorrect password.' });
+        }
+      } else {
+        setErrors({ general: 'Login failed. Please try again.' });
+      }
     } finally {
       setIsLoading(false);
     }
